@@ -61,7 +61,7 @@ img{max-width:100%;display:block}
 .m1>*{animation-delay:2.9s}.m2>*{animation-delay:3.05s}.m3>*{animation-delay:3.2s}
 @keyframes mask{from{transform:translateY(105%)}to{transform:none}}
 .focus{animation:focus 2s 2.9s cubic-bezier(.2,.7,.2,1) backwards}
-@keyframes focus{from{filter:blur(14px);transform:scale(1.08)}to{filter:blur(0);transform:none}}
+@keyframes focus{from{filter:blur(14px) grayscale(1);transform:scale(1.08)}to{filter:blur(0) grayscale(1);transform:none}}
 /* returning visitors in the same session skip the countdown */
 .seen .leader{display:none}
 .seen .m1>*{animation-delay:.1s}.seen .m2>*{animation-delay:.25s}.seen .m3>*{animation-delay:.4s}.seen .focus{animation-delay:.1s}
@@ -170,3 +170,17 @@ img{max-width:100%;display:block}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .leader{display:none}.reveal{opacity:1;transform:none}.lite{color:var(--paper)}.open{clip-path:none}
 }
+
+/* photos & slate cards */
+.frame img{display:block}
+.cr{margin:6px 0 0;font-size:10px;letter-spacing:.06em;color:var(--g3)}
+.dark .cr,.sheet .cr{color:#8A8A87}
+.shot-img{height:240px;overflow:hidden;background:#2A2A2A}
+.shot-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.shot-img:hover img{transform:scale(1.05)}
+.slate{position:relative;height:190px;background:#161616;border:1px solid #3A3A3A;display:flex;flex-direction:column;justify-content:flex-end;padding:14px 16px;overflow:hidden}
+.slate-bar{position:absolute;left:0;right:0;top:0;height:26px;background:repeating-linear-gradient(-45deg,#F4F4F2 0 14px,#161616 14px 28px);transform-origin:left bottom;transition:transform .5s cubic-bezier(.7,0,.3,1)}
+.frame:hover .slate-bar{transform:rotate(-8deg)}
+.slate-no{font-size:11px;letter-spacing:.14em;color:var(--g3)}
+.slate-t{font-family:var(--display);font-stretch:62%;font-weight:800;font-size:44px;line-height:.95;text-transform:uppercase;color:var(--paper);margin-top:6px}
+.slate-w{font-size:11px;letter-spacing:.14em;color:var(--g3);margin-top:6px;text-transform:uppercase}
